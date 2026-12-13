@@ -523,3 +523,11 @@ dialog.lb{max-height:100vh;max-height:100dvh}
 .nf-card span{color:var(--muted);font-size:.95rem;line-height:1.45}
 .nf-card:hover{border-color:var(--polvere);box-shadow:0 10px 28px rgba(18,48,77,.08)}
 @media(max-width:700px){.nf-links{grid-template-columns:1fr}.nf .btns{flex-direction:column;align-items:stretch}}
+
+/* Recensioni in homepage: riga di fiducia sotto la hero e voti nelle card */
+.trust-line{margin:14px 0 0;font-size:.95rem;color:var(--muted)}
+.trust-line a{color:inherit;text-decoration:none}
+.trust-line a:hover{text-decoration:underline}
+.trust-line strong{color:var(--ink)}
+.review .rating{display:block;margin:6px 0 4px;color:var(--cipria);font-size:1.05rem}
+.review .review-cta{display:block;font-size:.92rem;opacity:.85}
