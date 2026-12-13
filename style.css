@@ -531,3 +531,15 @@ dialog.lb{max-height:100vh;max-height:100dvh}
 .trust-line strong{color:var(--ink)}
 .review .rating{display:block;margin:6px 0 4px;color:var(--cipria);font-size:1.05rem}
 .review .review-cta{display:block;font-size:.92rem;opacity:.85}
+
+/* Pagine servizio dedicate */
+.book-link{order:3;white-space:nowrap;text-decoration:none;background:var(--nebbia);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:.88rem;font-weight:600}
+.book-link:hover{background:var(--cipria)}
+.service-hero{padding:72px 0 52px}.service-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.service-kicker{text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-size:.85rem;font-weight:700}
+.service-photo{border-radius:24px;overflow:hidden}.service-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:5/6}
+.service-card{background:#fff;border:1px solid var(--linea);border-radius:22px;padding:10px 24px}
+.service-note{color:var(--muted)}
+.faq details{border-bottom:1px solid var(--linea);padding:16px 0}.faq summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.related-links{display:flex;flex-wrap:wrap;gap:10px}.related-link{text-decoration:none;background:#fff;border:1px solid var(--linea);color:var(--ink);border-radius:999px;padding:9px 14px}
+@media(max-width:760px){.service-grid{grid-template-columns:1fr}.service-hero{padding:48px 0 36px}}
