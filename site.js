@@ -231,6 +231,7 @@
         var base = nm.textContent.trim().toLowerCase();
         var ct = li.closest('details.cat'), h2 = ct && ct.querySelector('h2');
         var cat = h2 ? h2.textContent.trim().toLowerCase() : '';
+        if (!cat) { var h1 = document.querySelector('h1'); cat = h1 ? h1.textContent.trim().toLowerCase().replace(/\s+a bubbiano$/, '') : ''; }
         var key = (cat && map[cat + ' > ' + base]) ? cat + ' > ' + base : (map[base] ? base : '');
         if (!key) return;
         var v = map[key];
@@ -238,6 +239,8 @@
         nm.appendChild(el_('span', 'tag', 'Offerta'));
         pr.textContent = '';
         pr.appendChild(el_('s', 'old', eur(v.prima))); pr.appendChild(el_('strong', 'new', eur(v.ora)));
+        var bl = li.querySelector('.book-link');
+        if (bl) bl.href = bl.href.replace(encodeURIComponent('(' + v.prima + ' \u20ac)'), encodeURIComponent('(' + v.ora + ' \u20ac)'));
       });
       if (document.querySelector('.prices')) Object.keys(map).forEach(function (k) { if (!used[k]) console.warn('Offerta: "' + map[k].nome + '" non coincide con nessuna voce del listino'); });
       if (window.sortProducts) window.sortProducts();
