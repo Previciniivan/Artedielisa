@@ -548,3 +548,7 @@ dialog.lb{max-height:100vh;max-height:100dvh}
 .trust-line a{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;text-decoration:none;color:inherit}
 .trust-item{white-space:nowrap}
 @media(max-width:560px){.trust-line{font-size:.9rem}.trust-sep{display:none}.trust-line a{gap:2px 14px}}
+
+/* Mappa Google caricata solo dopo il clic */
+.map-consent{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:28px;box-sizing:border-box}
+.map-consent p{max-width:520px;margin:0;color:var(--muted);line-height:1.55}

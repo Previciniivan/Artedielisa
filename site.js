@@ -279,3 +279,17 @@
     var sc = document.createElement('script'); sc.src = 'offerta.js'; sc.onload = applyOffer; document.head.appendChild(sc);
   }
 })();
+
+  // Mappa Google solo dopo il clic (niente contatti con Google prima)
+  document.querySelectorAll('[data-map-src]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var iframe = document.createElement('iframe');
+      iframe.className = 'map';
+      iframe.src = btn.getAttribute('data-map-src');
+      iframe.title = 'Mappa dello studio Artedielisa';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      iframe.allowFullscreen = true;
+      btn.closest('.map-consent').replaceWith(iframe);
+    });
+  });
