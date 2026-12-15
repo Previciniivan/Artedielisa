@@ -290,6 +290,6 @@
       iframe.loading = 'lazy';
       iframe.referrerPolicy = 'no-referrer-when-downgrade';
       iframe.allowFullscreen = true;
-      btn.hidden = true; btn.closest('.map-consent').after(iframe);
+      btn.replaceWith(iframe);
     });
   });
