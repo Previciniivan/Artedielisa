@@ -22,6 +22,12 @@
 
   // Orari (ora italiana, indipendente dal fuso del visitatore). 0 = domenica
   var H = { 0: null, 1: null, 2: [11, 20], 3: [9, 20], 4: [13, 20], 5: [9, 20], 6: [9, 19] };
+  // Date speciali (festivi): null = chiuso, [da, a] = orario di quel giorno
+  var SPECIALI = { '2026-12-24': [13, 20], '2026-12-25': null, '2026-12-26': null, '2026-12-31': null, '2027-01-01': null, '2027-01-06': null };
+  var orariDi = function (data) {
+    var k = data.getFullYear() + '-' + ('0' + (data.getMonth() + 1)).slice(-2) + '-' + ('0' + data.getDate()).slice(-2);
+    return k in SPECIALI ? SPECIALI[k] : H[data.getDay()];
+  };
   var D = ['domenica', 'lunedì', 'martedì', 'mercoledì', 'giovedì', 'venerdì', 'sabato'];
   var pad = function (n) { return (n < 10 ? '0' : '') + n + ':00'; };
   var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Rome' }));
@@ -33,13 +39,14 @@
 
   var el = document.querySelector('[data-status]');
   if (el) {
-    var t = H[day], msg, open = false;
+    var t = orariDi(now), msg, open = false;
     if (t && hr >= t[0] && hr < t[1]) { open = true; msg = 'Oggi ricevo dalle ' + pad(t[0]) + ' alle ' + pad(t[1]); }
     else if (t && hr < t[0]) { msg = 'Oggi ricevo dalle ' + pad(t[0]) + ' alle ' + pad(t[1]); }
     else {
-      for (var i = 1; i <= 7; i++) {
-        var d = (day + i) % 7;
-        if (H[d]) { msg = 'Oggi sono chiusa, riapro ' + (i === 1 ? 'domani' : D[d]) + ' dalle ' + pad(H[d][0]) + ' alle ' + pad(H[d][1]); break; }
+      for (var i = 1; i <= 14; i++) {
+        var d = new Date(now); d.setDate(d.getDate() + i);
+        var o = orariDi(d);
+        if (o) { msg = 'Oggi sono chiusa, riapro ' + (i === 1 ? 'domani' : D[d.getDay()]) + ' dalle ' + pad(o[0]) + ' alle ' + pad(o[1]); break; }
       }
     }
     el.lastChild.textContent = msg + '. Solo su appuntamento.';
