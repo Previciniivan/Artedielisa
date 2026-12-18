@@ -303,3 +303,19 @@
       btn.replaceWith(iframe);
     });
   });
+
+// Titoli categoria: se vanno a capo o la linea accanto resta troppo corta,
+// la linea va sotto il titolo a tutta larghezza (niente mozzicone).
+(function () {
+  function fixTitles() {
+    document.querySelectorAll('.cat summary h2').forEach(function (h) {
+      h.classList.remove('title-line-below');
+      var lh = parseFloat(getComputedStyle(h).lineHeight) || h.offsetHeight;
+      if (h.offsetHeight > lh * 1.4) h.classList.add('title-line-below');
+    });
+  }
+  window.addEventListener('resize', fixTitles);
+  window.addEventListener('orientationchange', fixTitles);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fixTitles);
+  fixTitles();
+})();

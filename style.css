@@ -557,3 +557,17 @@ dialog.lb{max-height:100vh;max-height:100dvh}
 
 .trust-line{display:flex;flex-wrap:wrap;gap:2px 14px}
 .trust-line{flex-direction:column;gap:2px}
+
+/* Durate e dettagli sotto i prezzi */
+.prices li{align-items:flex-start}
+.prices .n .name{display:block;font-weight:700;color:var(--ink)}
+.prices .n .detail{display:block;color:var(--muted);font-size:.92rem;line-height:1.45;margin-top:2px}
+.prices .n .dur{font-weight:700;color:var(--ink)}
+.cat summary h2{display:flex;align-items:center;gap:14px}
+.cat summary h2::after{content:"";flex:1;height:1px;background:#e8d2b0;min-width:24px}
+.cat summary h2.title-line-below{flex-wrap:wrap}
+.cat summary h2.title-line-below::after{flex-basis:100%}
+@media (max-width:340px){
+  .cat summary h2{font-size:1.15rem}
+  .prices .n .dur{white-space:normal}
+}
