@@ -235,7 +235,8 @@
       [].forEach.call(items, function (li) {
         var nm = li.querySelector('.n'), pr = li.querySelector('.p');
         if (!nm || !pr) return;
-        var base = nm.textContent.trim().toLowerCase();
+        var nameEl = nm.querySelector('.name');
+        var base = (nameEl ? nameEl.textContent : nm.textContent).trim().toLowerCase();
         var ct = li.closest('details.cat'), h2 = ct && ct.querySelector('h2');
         var cat = h2 ? h2.textContent.trim().toLowerCase() : '';
         if (!cat) { var h1 = document.querySelector('h1'); cat = h1 ? h1.textContent.trim().toLowerCase().replace(/\s+a bubbiano$/, '') : ''; }
@@ -243,7 +244,7 @@
         if (!key) return;
         var v = map[key];
         n++; used[key] = true; li.classList.add('on-offer');
-        nm.appendChild(el_('span', 'tag', 'Offerta'));
+        (nameEl || nm).appendChild(el_('span', 'tag', 'Offerta'));
         pr.textContent = '';
         pr.appendChild(el_('s', 'old', eur(v.prima))); pr.appendChild(el_('strong', 'new', eur(v.ora)));
         var bl = li.querySelector('.book-link');
