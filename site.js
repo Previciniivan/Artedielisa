@@ -66,13 +66,23 @@
     var dlg = document.getElementById('lb');
     var img = dlg.querySelector('img'), cap = dlg.querySelector('p'), cur = 0;
     var visible = function () { return allItems().filter(function (i) { return !i.hidden; }); };
-    var show = function (n) {
+    var show = function (n, openAfter) {
       var v = visible(); cur = (n + v.length) % v.length;
       var s = v[cur].querySelector('img');
-      img.src = s.dataset.full || s.src; img.alt = s.alt; cap.textContent = s.alt;
+      var src = s.dataset.full || s.src;
+      var apply = function () {
+        img.src = src; img.alt = s.alt; cap.textContent = s.alt;
+        if (openAfter && !dlg.open) dlg.showModal();
+      };
+      var pre = new Image();
+      pre.onload = apply; pre.onerror = apply; pre.src = src;
+      if (pre.complete && pre.naturalWidth) apply();
     };
+    // Precarica le foto grandi cosi' all'apertura non si vede per un attimo un'altra foto
     allItems().forEach(function (it) {
-      it.addEventListener('click', function () { show(visible().indexOf(it)); dlg.showModal(); });
+      var s = it.querySelector('img');
+      if (s && s.dataset.full) { var p = new Image(); p.src = s.dataset.full; }
+      it.addEventListener('click', function () { show(visible().indexOf(it), true); });
     });
     dlg.querySelector('.x').addEventListener('click', function () { dlg.close(); });
     dlg.querySelector('.pv').addEventListener('click', function () { show(cur - 1); });
