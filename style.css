@@ -571,3 +571,10 @@ dialog.lb{max-height:100vh;max-height:100dvh}
   .cat summary h2{font-size:1.15rem}
   .prices .n .dur{white-space:normal}
 }
+
+/* Buoni regalo homepage */
+.voucher-sec{padding:0 0 84px}
+.voucher-box{background:var(--cipria);border-radius:28px;padding:38px 42px;text-align:center}
+.voucher-box h2{margin-bottom:.35em}
+.voucher-box p{margin:0 auto;max-width:62ch;color:var(--testo)}
+@media (max-width:640px){.voucher-sec{padding-bottom:64px}.voucher-box{padding:30px 24px;border-radius:22px}}
