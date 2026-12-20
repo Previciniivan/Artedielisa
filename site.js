@@ -56,7 +56,7 @@
   // Galleria e prodotti: filtri, ordinamento e ingrandimento foto
   var grid = document.querySelector('.grid, .pgrid');
   if (grid) {
-    var allItems = function () { return [].slice.call(grid.querySelectorAll('.ph button, button[data-c]')); };
+    var allItems = function () { return [].slice.call(grid.querySelectorAll('.ph button, button[data-c], .grid.studio > button')); };
     document.querySelectorAll('.filters button').forEach(function (b) {
       b.addEventListener('click', function () {
         document.querySelectorAll('.filters button').forEach(function (o) { o.setAttribute('aria-pressed', o === b); });
