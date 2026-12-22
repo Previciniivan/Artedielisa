@@ -293,7 +293,7 @@ dialog.lb::backdrop{background:rgba(8,20,34,.97)}
 .new{color:var(--ink);font-weight:800;font-size:1.15em}
 .offer-list .p,.prices .p{white-space:nowrap}
 .prices .on-offer .new{background:var(--cipria);padding:2px 12px;border-radius:999px}
-.prices .tag{display:inline-block;margin-left:10px;background:var(--ink);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;vertical-align:2px}
+.prices .tag{display:inline-block;margin-left:10px;background:var(--ink);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;vertical-align:2px}
 .offer-bar{background:var(--cipria);color:var(--ink);padding:12px 0;text-align:center;font-size:.98rem}
 @media (max-width:1080px){
   .offer{grid-template-columns:1fr;padding:26px 22px;text-align:center;gap:22px;border-radius:24px}
@@ -314,7 +314,7 @@ dialog.lb::backdrop{background:rgba(8,20,34,.97)}
 .product .p{margin:0 0 14px;font-weight:700;color:var(--ink);font-size:1.15rem;max-width:none}
 .product .btn{min-height:44px;padding:.5em 1.5em;margin-top:auto}
 .product.on-offer .new{background:var(--cipria);padding:2px 12px;border-radius:999px}
-.product .tag{display:table;margin:8px auto 0;background:var(--ink);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px}
+.product .tag{display:table;margin:8px auto 0;background:var(--ink);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px}
 @media (min-width:1081px){.pgrid:has(.product:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
 .pmini{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:28px}
 .pm{display:block;text-align:center;text-decoration:none;color:var(--ink)}
@@ -325,7 +325,7 @@ dialog.lb::backdrop{background:rgba(8,20,34,.97)}
 @media (max-width:1080px){
   .pgrid{grid-template-columns:repeat(2,1fr);gap:28px 14px}
   .product .btn{width:100%}
-  .product h3{min-height:2.55em;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.25}
+  .product h3,.product h2.h3like{min-height:2.55em;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.25}
   .note .btns{justify-content:center}
   #prodotti{text-align:center}
   #prodotti p{margin-left:auto;margin-right:auto}
@@ -362,7 +362,7 @@ dialog.lb::backdrop{background:rgba(8,20,34,.97)}
 .seg button svg{width:16px;height:16px;flex:none}
 .seg button[aria-pressed=true]{color:#fff}
 .pcard.on-offer .new{background:var(--cipria);padding:2px 12px;border-radius:999px}
-.pcard .tag{display:table;margin:6px 0 0;background:var(--ink);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px}
+.pcard .tag{display:table;margin:6px 0 0;background:var(--ink);color:#fff;font-size:.8rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px}
 .pcard .ph{background:var(--nebbia)}
 @media (max-width:1080px){
   .sortbar{justify-content:center}
@@ -585,3 +585,9 @@ dialog.lb{max-height:100vh;max-height:100dvh}
 .voucher-box p{position:relative;z-index:1;margin:0 auto;max-width:58ch;color:var(--testo)}
 .voucher-badge{display:inline-block;margin-top:20px!important;padding:8px 18px;border:1px solid rgba(45,87,117,.35);border-radius:999px;background:rgba(255,255,255,.55);font-size:.95rem;color:var(--ink)}
 @media (max-width:640px){.voucher-sec{padding-bottom:64px}.voucher-box{padding:36px 24px 32px;border-radius:24px}.voucher-badge{font-size:.9rem}}
+
+/* Accessibilita: titoli e avvisi lettore vocale */
+h2.h3like{font-size:1.35rem}
+.policy h2.h3like{margin-top:1.6em}
+.product h2.h3like{font-size:1.25rem;margin:0 0 .2em}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
